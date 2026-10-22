@@ -324,7 +324,7 @@ result = execute_schedule(grid, grid.charging_station, ["D1", "D6"], "A*")
 The notebook runs these cases:
 
 1. **Group environment:** charger → each dirty cell; plus long cross-grid pairs that must detour around the walls (including `(4,0) → (4,15)` around the column-7 wall).
-2. **Edge cases:** start equals goal; goal is an obstacle; goal walled off (tiny in-memory grid). Start = goal must return a one-cell path and zero expansions. A goal sitting on an obstacle, or a cell boxed in by obstacles, must return `(None, None, nodes_expanded)` without raising.
+2. **Edge cases:** start equals goal; goal is an obstacle; start out of bounds. Start = goal must return a one-cell path and zero expansions. A goal sitting on an obstacle must return `(None, None, nodes_expanded)` without raising. Unreachable dirt is covered by `Environment_Error.txt`.
 3. **Course sample file** `Environment_Sample.txt` — same API, different size, proves nothing is hardcoded.
 4. **Error file** `Environment_Error.txt` — same 16×16 layout as the group map, plus an 8-cell box around `D3` at `(8, 10)`. `validate_environment` must report `D3`. `search` from the charger to `D3` must return `None`; other dirty cells (e.g. `D1` at `(0, 15)`) stay reachable.
 5. **Malformed files:** wrong counts, overlapping cells, and out-of-bounds coordinates must raise a clear `EnvironmentError`.
